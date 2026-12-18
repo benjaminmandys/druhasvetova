@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muzeum 2. světové války očima českého lidu</title>
+  <meta name="description" content="Muzeum 2. světové války očima českého lidu – Lerchova 343/63, Brno. Otevřeno pátek až neděle 14–18.">
+  <link rel="icon" type="image/png" href="img/oko.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="logo">
+      <h1>
+        <span class="pasek velky r1">MUZEUM</span>
+        <span class="pasek r2">2. SVĚTOVÉ VÁLKY</span>
+      </h1>
+      <img class="oko" src="img/oko.png" alt="Logo muzea – oko">
+      <p class="pasek r3 podtitul">OČIMA ČESKÉHO LIDU</p>
+    </header>
+
+    <section class="info">
+      <p class="pasek mali r4">LERCHOVA 343/63, 602 00 BRNO</p>
+      <p class="pasek mali r5">OTEVÍRACÍ DOBA: PÁTEK–NEDĚLE, 14–18</p>
+    </section>
+  </main>
+
+  <script>
+    // Obalí písmena s háčky a čárkami, aby šla vyřezat (viz style.css, .d)
+    (function () {
+      var re = /[ĚŠČŘŽÝÁÍÉÚŮŇŤĎÓ]/g;
+      document.querySelectorAll('.pasek').forEach(function (el) {
+        var t = el.textContent;
+        if (!re.test(t)) return;
+        re.lastIndex = 0;
+        el.innerHTML = t.replace(re, function (c) {
+          var base = c.normalize('NFD').charAt(0);
+          return '<span class="d" data-c="' + c + '">' + base + '</span>';
+        });
+        el.setAttribute('aria-label', t);
+      });
+    })();
+  </script>
+</body>
+</html>
